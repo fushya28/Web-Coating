@@ -61,7 +61,7 @@ header { position:sticky; top:0; z-index:5; background:white; border-bottom:1px 
 .photo-controls button:hover { background:var(--paper); color:var(--blue) }
 .panel-kicker,footer small { color:var(--muted); font-size:14px }
 .panel-title { font-weight:500 }
-footer small { display:block; margin-top:8px }
+footer small { display:block; margin-top:4px }
 .services,.section-soft,footer { background:var(--paper) }
 .service-grid { display:grid; grid-template-columns:repeat(4,1fr); padding:32px 0 }
 .service-line { padding:0 32px; border-left:1px solid #bdcbd6; font-weight:500 }
@@ -94,12 +94,17 @@ input:hover,textarea:hover { border-color:var(--blue) }
   font-size:15px;
   background:white url("images/chugoku-icon.png") no-repeat 8px center / 48px auto;
 }
-.product-grid { background:white; border:1px solid var(--line); border-radius:12px }
+.product-grid { display:grid; gap:24px }
+.paint-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; padding:16px 20px; color:var(--ink); background:#e6eef6; border-radius:12px 12px 0 0; font-size:18px }
+.paint-heading span { font-size:14px; font-weight:400; letter-spacing:normal; color:var(--body) }
+.product-content h4 { margin:0; font-size:20px; line-height:1.2; font-weight:600 }
+.product-content span::first-letter,.paint-heading span::first-letter { text-transform:uppercase }
+.paint-group { background:white; border:1px solid var(--line); border-radius:12px }
 .product-card { display:grid; grid-template-columns:112px 1fr 1.6fr auto; align-items:center; gap:32px; padding:24px }
 .product-card + .product-card { border-top:1px solid var(--line) }
 .product-art img { width:100%; height:96px; display:block; object-fit:cover; border-radius:8px }
 .product-content { gap:4px }
-.product-content span,.category-label { font-size:14px; color:var(--muted) }
+.product-content span { font-size:14px; color:var(--muted) }
 .product-card .text-link { min-height:44px }
 .product-card p,.benefit p { font-size:15px }
 .empty { padding:32px }
@@ -110,8 +115,16 @@ input:hover,textarea:hover { border-color:var(--blue) }
 .benefit-grid { display:grid; grid-template-columns:1fr 1fr; column-gap:6% }
 .benefit-grid img { grid-row:1/4; border-radius:12px; min-height:0 }
 .benefit { border-top:1px solid var(--line); padding:24px 0 }
-.benefit p,.cta p,.contact-grid p,footer p { margin-top:8px }
+.benefit p,.cta p,.contact-grid p { margin-top:8px }
 #why-us + section { padding:56px 0 }
+.enquiry-actions { display:flex; flex-wrap:wrap; gap:12px }
+.email-action { background:white; color:var(--blue); border:1px solid currentColor }
+.email-action:hover { color:white; background:var(--blue) }
+#contact-email { color:var(--blue); overflow-wrap:anywhere }
+#contact-email:hover { text-decoration:underline }
+@media(max-width:560px) {
+  .enquiry-actions,.enquiry-actions .btn { width:100% }
+}
 .contact-grid { align-items:start }
 .contact-grid p { margin-bottom:24px }
 .contact-detail { display:grid; grid-template-columns:112px 1fr; gap:12px; padding:16px 0; border-top:1px solid var(--line); font-size:15px }
@@ -119,8 +132,12 @@ input:hover,textarea:hover { border-color:var(--blue) }
 .field { margin-bottom:20px; min-width:0 }
 label { display:block; margin-bottom:8px; font-size:14px }
 textarea { min-height:128px; resize:vertical }
-footer { padding:48px 0 80px }
-footer .disclaimer { border-top:1px solid var(--line); padding-top:24px; max-width:none }
+footer { padding:20px 0; font-size:14px; line-height:1.4 }
+footer p { margin-top:4px }
+.footer-inner { gap:12px 24px }
+.footer-links { gap:20px; font-size:14px }
+@media (min-width:1001px) { footer .container { padding-right:24px } }
+footer .disclaimer { border-top:1px solid var(--line); padding-top:12px; margin-top:12px; font-size:13px; max-width:none }
 .floating-wa { position:fixed; bottom:24px; right:24px; width:56px; height:56px; display:grid; place-items:center; background:#087a49; color:white; border-radius:50%; box-shadow:0 4px 12px #0002 }
 .floating-wa:hover { background:#056039 }
 
@@ -161,7 +178,7 @@ footer .disclaimer { border-top:1px solid var(--line); padding-top:24px; max-wid
   .product-art { grid-row:auto }
   .product-card p,.text-link { grid-area:auto/1/auto/-1 }
   .search { width:100% }
-  .footer-inner { flex-direction:column; align-items:start; gap:20px }
+  .footer-inner { flex-direction:column; align-items:start; gap:12px }
 }
 @media(max-width:560px) {
   .container { width:calc(100% - 40px) }
@@ -175,8 +192,7 @@ footer .disclaimer { border-top:1px solid var(--line); padding-top:24px; max-wid
   .filters { gap:8px 16px }
   .filter-btn { font-size:14px }
   .contact-detail { grid-template-columns:1fr; gap:4px }
-  .floating-wa { bottom:16px; right:16px; width:48px; height:48px }
-  .product-card h3 { font-size:18px; overflow-wrap:anywhere }
+  .product-card h4 { font-size:18px; overflow-wrap:anywhere }
   .product-art img { height:84px }
   .product-content span { font-size:13px }
 }
@@ -255,12 +271,9 @@ footer .disclaimer { border-top:1px solid var(--line); padding-top:24px; max-wid
   .floating-wa svg { width:28px; height:28px }
 }
 @media(max-width:1000px) {
-  .nav { padding-right:52px; gap:8px }
+  .nav { gap:8px }
   :root { --header-height:56px }
-  .floating-wa { top:calc((var(--header-height) - 44px) / 2); right:5%; bottom:auto; z-index:6; box-shadow:none }
-}
-@media(max-width:560px) {
-  .floating-wa { right:20px }
+  .floating-wa { right:16px; bottom:calc(16px + env(safe-area-inset-bottom, 0px)); width:48px; height:48px }
 }
 @media(max-width:380px) {
   .brand { width:140px }

@@ -6,7 +6,7 @@ const files = {
   "index.html": "text/html",
   "style.css": "text/css",
   "app.js": "text/javascript",
-  "node_modules/bootstrap/dist/css/bootstrap-utilities.min.css": "text/css"
+  "vendor/bootstrap-utilities.min.css": "text/css"
 };
 const images = {
   jpg: "jpeg", jpeg: "jpeg", png: "png", gif: "gif",

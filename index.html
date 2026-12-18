@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Industrial protective coatings, marine paints, anti-corrosion systems and epoxy floor coatings. Contact us for product enquiries.">
   <title>PT. Chugoku Paints Indonesia | Protective Coating Solutions</title>
-  <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap-utilities.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-utilities.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -39,7 +39,10 @@
         <div class="hero-panel">
           <div class="hero-photos">
             <img class="current" src="images/factory-floor.jpg" alt="Green and yellow floor coatings along an industrial walkway" fetchpriority="high">
+            <img src="images/storage-tanks.jpg" alt="White storage tanks with painted bands at the base" aria-hidden="true">
             <img src="images/bridge.jpg" alt="Steel truss bridge" aria-hidden="true">
+            <img src="images/warehouse-floor.jpg" alt="Glossy grey floor in an empty warehouse" aria-hidden="true">
+            <img src="images/power-plant.jpg" alt="Industrial plant with tall stacks" aria-hidden="true">
             <img src="images/hangar.jpg" alt="Aircraft on a finished hangar floor" aria-hidden="true">
           </div>
           <div class="photo-bar">
@@ -48,9 +51,6 @@
             <div class="panel-title">For demanding environments</div>
           </div>
           <div class="photo-controls" hidden>
-            <button type="button" aria-label="Pause slideshow" id="photo-play">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
-            </button>
             <button type="button" aria-label="Next photo" id="photo-next">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
             </button>
@@ -90,16 +90,11 @@
           <div><div class="eyebrow">Product Catalogue</div><h2>Explore our products</h2></div>
           <p>Review product applications and key features. Ask us for the relevant technical data sheet and a quotation.</p>
         </div>
-        <div class="filters d-flex flex-wrap" id="filters">
+        <div class="filters d-flex flex-wrap" id="filters" role="group" aria-label="Filter by paint type">
           <button class="filter-btn active" aria-pressed="true" data-filter="All">All Products</button>
-          <button class="filter-btn" aria-pressed="false" data-filter="Anti-corrosion">Anti-corrosion</button>
-          <button class="filter-btn" aria-pressed="false" data-filter="Marine">Marine</button>
-          <button class="filter-btn" aria-pressed="false" data-filter="Floor Coating">Floor Coating</button>
-          <button class="filter-btn" aria-pressed="false" data-filter="Finish">Finish</button>
           <input class="search" id="product-search" type="search" placeholder="Search products" aria-label="Search products">
         </div>
         <div class="product-grid" aria-live="polite" id="product-grid"></div>
-        <p class="disclaimer">Product descriptions are summarized from the technical data sheets supplied for this catalogue. Some documents are dated 2013–2014; please request the latest technical data sheet and confirm current specifications before project use.</p>
       </div>
     </section>
 
@@ -110,10 +105,10 @@
           <p>Get in touch with product questions, application details or quotation requests.</p>
         </div>
         <div class="benefit-grid">
-          <img loading="lazy" src="images/bridge.jpg" alt="Steel truss bridge">
+          <img loading="lazy" src="images/bridge-trusses.jpg" alt="Painted steel trusses along a river crossing">
           <article class="benefit"><h3>Product Guidance</h3><p>Discuss product types and intended applications before selecting a coating system.</p></article>
           <article class="benefit"><h3>Technical Information</h3><p>Request technical data sheets to review product properties and application requirements.</p></article>
-          <article class="benefit"><h3>Direct Enquiries</h3><p>Contact us through WhatsApp for product availability, pricing and order arrangements.</p></article>
+          <article class="benefit"><h3>Direct Enquiries</h3><p>Contact us through WhatsApp or email for product availability, pricing and order arrangements.</p></article>
         </div>
       </div>
     </section>
@@ -122,7 +117,10 @@
       <div class="container">
         <div class="cta">
           <div><h2>Looking for the right coating?</h2><p>Tell us about your project and the product you need.</p></div>
-          <a class="btn btn-primary" id="cta-wa" href="#">Enquire on WhatsApp <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          <div class="enquiry-actions">
+            <a class="btn btn-primary" id="cta-wa" href="#">Enquire on WhatsApp <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+            <a class="btn email-action" id="cta-email">Enquire by email</a>
+          </div>
         </div>
       </div>
     </section>
@@ -135,20 +133,24 @@
             <h3>Get in touch</h3>
             <p>For product enquiries, quotations and ordering information, contact us directly.</p>
             <div class="contact-detail"><small>WhatsApp</small><span id="contact-number">+62 811-973-067</span></div>
+            <div class="contact-detail"><small>Email</small><a id="contact-email"></a></div>
             <div class="contact-detail"><small>Jakarta</small><span id="contact-location"></span></div>
             <div class="contact-detail"><small>Ordering</small><span>Manual ordering via WhatsApp</span></div>
             <div class="contact-detail"><small>Product range</small><span>Industrial • Marine • Anti-corrosion • Floor Coatings</span></div>
           </div>
           <div class="contact-form">
             <h3>Send a product enquiry</h3>
-            <p>Fill in the details and continue the conversation on WhatsApp.</p>
+            <p>Enter your details, then continue on WhatsApp or open a draft in your email app.</p>
             <form id="enquiry-form">
               <div class="form-row">
                 <div class="field"><label for="customer-name">Your name</label><input id="customer-name" required placeholder="Enter your name"></div>
-                <div class="field"><label for="customer-product">Product of interest</label><input id="customer-product" placeholder="e.g. BANNOH 1500"></div>
+                <div class="field"><label for="customer-product">Product of interest</label><input id="customer-product" placeholder="e.g. Bannoh 1500"></div>
               </div>
               <div class="field"><label for="customer-message">Message</label><textarea id="customer-message" required placeholder="Tell us about your requirements..."></textarea></div>
-              <button class="btn btn-dark" type="submit">Continue to WhatsApp <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
+              <div class="enquiry-actions">
+                <button class="btn btn-dark" type="submit">Continue to WhatsApp <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
+                <button class="btn email-action" type="submit" value="email">Continue to email</button>
+              </div>
             </form>
           </div>
         </div>

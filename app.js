@@ -6,118 +6,163 @@ const STORE_SETTINGS = {
   TAGLINE: "Industrial & Marine Coating Solutions",
   WHATSAPP_NUMBER: "62811973067", // Format: country code + number, digits only
   DISPLAY_WHATSAPP: "+62 811-973-067",
-  EMAIL: "",       // Example: "sales@example.com"
+  EMAIL: "prapti@chugoku.co.id",
   LOCATION: "Midplaza-1 Lt. 8, Jl. Jend. Sudirman Kav. 10-11, Jakarta Pusat, DKI Jakarta 10220, Indonesia"
 };
 
 // PRODUCT CATALOGUE — edit names, descriptions and categories here.
 // Example image path: "images/product.jpg". Leave empty for the shared photo.
 const DEFAULT_PRODUCT_IMAGE = "images/coatings.jpg";
-const PRODUCTS = [
+const PRODUCT_GROUPS = [
   {
-    name: "GALBON S-HB PZ",
-    category: "Anti-corrosion",
-    type: "Inorganic zinc silicate primer",
-    description: "High-build zinc silicate coating designed for corrosion protection of steel structures, plants, bridges, pipes and offshore structures.",
-    highlights: ["Zinc-rich protective primer", "For steel structures", "Seawater and weather exposure resistance"],
-    image: "",
-    tds: "TDS 2013"
+    "type": "Alkyd resin paint",
+    "pack": "one-pack",
+    "products": [
+      {
+        "name": "LZI Primer",
+        "function": "primer",
+        "use": "Rust-preventive primer for steel structures and plant machinery",
+        "doc_no": "CPI-2100",
+        "image": ""
+      },
+      {
+        "name": "Evamarine-i",
+        "function": "finish coat",
+        "use": "Finishing coat on exterior wood and steel structures",
+        "doc_no": "CPI-2460B",
+        "image": ""
+      }
+    ]
   },
   {
-    name: "EVAMARINE-i",
-    category: "Finish",
-    type: "Alkyd resin finish paint",
-    description: "Finish paint for exterior wood and steel structures, with adhesion, gloss retention, colour retention and weathering resistance.",
-    highlights: ["Exterior finish coat", "Gloss and colour retention", "One-pack product"],
-    image: "",
-    tds: "TDS 2013"
+    "type": "Epoxy paint",
+    "pack": "two-pack",
+    "products": [
+      {
+        "name": "Bannoh 1500",
+        "function": "primer (universal)",
+        "use": "Anti-corrosive paint for ship hulls, exposed decks, superstructures, ballast water tanks",
+        "doc_no": "CPI-5084",
+        "image": ""
+      },
+      {
+        "name": "Permax No. 3300",
+        "function": "heavy-duty protective coat",
+        "use": "Steel structures in splash zone, submerged area and buried area",
+        "doc_no": "CPI-EXFC1-0043 (Oct 2025)",
+        "image": ""
+      },
+      {
+        "name": "Hi-Floor 100",
+        "function": "floor coating system",
+        "use": "Floors in factories, precision factories, chemical factories, warehouses, laboratories, hospitals, offices, cafeterias, parking and steps",
+        "doc_no": "HI-FLOOR 100 brochure (JIS K 5970)",
+        "image": "images/hi-floor.jpg"
+      }
+    ]
   },
   {
-    name: "LZI PRIMER",
-    category: "Anti-corrosion",
-    type: "Zinc phosphate alkyd primer",
-    description: "Alkyd resin primer pigmented with zinc phosphate for steel structures and plant machinery.",
-    highlights: ["Corrosion-protective primer", "Good adhesion", "Available in selected colours"],
-    image: "",
-    tds: "TDS 2013"
+    "type": "Inorganic zinc silicate paint",
+    "pack": "two-pack",
+    "products": [
+      {
+        "name": "Galbon S-HB PZ",
+        "function": "primer",
+        "use": "Primer for plants, bridges, pipes, offshore and steel structures",
+        "doc_no": "CPI-6252",
+        "image": ""
+      }
+    ]
   },
   {
-    name: "HI-FLOOR",
-    category: "Floor Coating",
-    type: "Solvent-free epoxy floor coating",
-    description: "Epoxy floor coating for factory floors, warehouses, laboratories, hospitals, offices and parking areas.",
-    highlights: ["Solvent-free epoxy", "Chemical and oil resistance", "Several standard colour options"],
-    image: "images/hi-floor.jpg",
-    tds: "Technical data sheet supplied"
-  },
-  {
-    name: "PERMAX No.3300",
-    category: "Marine",
-    type: "Epoxy glass flake mastic",
-    description: "Epoxy/polyamine glass flake mastic coating for splash zones, submerged and buried areas, and steel structures.",
-    highlights: ["Glass flake mastic coating", "Abrasion and chemical resistance", "For demanding exposure zones"],
-    image: "",
-    tds: "TDS October 2025"
-  },
-  {
-    name: "UNY MARINE HS",
-    category: "Finish",
-    type: "High-build polyurethane finish",
-    description: "Polyurethane finish paint for coating systems on plants, bridges, outside storage tanks, steel structures and floor coating.",
-    highlights: ["Durable finish coat", "Gloss and weathering resistance", "Impact and abrasion resistance"],
-    image: "images/uny-marine.jpg",
-    tds: "TDS 2013"
-  },
-  {
-    name: "BANNOH 1500",
-    category: "Marine",
-    type: "High-solid epoxy primer",
-    description: "Multi-purpose epoxy primer for ship hulls, exposed decks, superstructures and ballast water tanks.",
-    highlights: ["High-solid epoxy primer", "Seawater resistance", "Suitable for many ship areas"],
-    image: "",
-    tds: "TDS 2014"
+    "type": "Underwater / wet-surface repair coating",
+    "pack": "not stated in brochure",
+    "products": [
+      {
+        "name": "Permastar WE 200",
+        "function": "undercoat and finish",
+        "use": "Wet surfaces in the splash / tidal zone",
+        "doc_no": "",
+        "image": ""
+      },
+      {
+        "name": "Permastar WE 300",
+        "function": "undercoat and finish",
+        "use": "Fully underwater application by divers",
+        "doc_no": "",
+        "image": ""
+      }
+    ]
   }
 ];
 
 function whatsappUrl(message) {
   return "https://wa.me/" + STORE_SETTINGS.WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
 }
+function emailUrl(subject, body = "") {
+  return "mailto:" + STORE_SETTINGS.EMAIL + "?subject=" + encodeURIComponent(subject)
+    + "&body=" + encodeURIComponent(body.replace(/\n/g, "\r\n"));
+}
+
 function setBranding() {
   document.title = STORE_SETTINGS.STORE_NAME + " | " + STORE_SETTINGS.TAGLINE;
   ["footer-name","footer-name-2"].forEach(id => document.getElementById(id).textContent = STORE_SETTINGS.STORE_NAME);
   document.getElementById("contact-number").textContent = STORE_SETTINGS.DISPLAY_WHATSAPP;
   document.getElementById("contact-location").textContent = STORE_SETTINGS.LOCATION;
   document.getElementById("year").textContent = new Date().getFullYear();
+  const email = document.getElementById("contact-email");
+  email.textContent = STORE_SETTINGS.EMAIL;
+  email.href = "mailto:" + STORE_SETTINGS.EMAIL;
+  document.getElementById("cta-email").href = emailUrl("Product enquiry");
   const generalMessage = "Hello, I would like to enquire about your coating products.";
   ["nav-wa","hero-wa","cta-wa","floating-wa"].forEach(id => document.getElementById(id).href = whatsappUrl(generalMessage));
 }
 function productMessage(productName) {
   return "Hello, I would like to enquire about " + productName + ". Please share the product information, availability and quotation.";
 }
+const searchBox = document.getElementById("product-search");
+for (const { type } of PRODUCT_GROUPS) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "filter-btn";
+  button.dataset.filter = type;
+  button.setAttribute("aria-pressed", "false");
+  button.textContent = type;
+  searchBox.before(button);
+}
+
+function searchKey(value) {
+  return value.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
 function renderProducts(filter = "All", searchTerm = "") {
+  const query = searchKey(searchTerm);
   const grid = document.getElementById("product-grid");
-  const filtered = PRODUCTS.filter(p =>
-    (filter === "All" || p.category === filter) &&
-    (p.name + " " + p.category + " " + p.type + " " + p.description).toLowerCase().includes(searchTerm.toLowerCase())
-  );
-  if (!filtered.length) {
-    grid.innerHTML = '<p class="empty">No products found. Try another search.</p>';
-    return;
-  }
-  grid.innerHTML = filtered.map(p => `
-    <article class="product-card">
-      <div class="product-art">
-        <img src="${encodeURI(p.image || DEFAULT_PRODUCT_IMAGE)}" alt="" loading="lazy">
-      </div>
-      <div class="product-content d-flex flex-column">
-        <div class="category-label">${p.category}</div>
-        <h3>${p.name}</h3>
-        <span>${p.type}</span>
-      </div>
-      <p>${p.description}</p>
+  const sections = [];
+  for (const {type, pack, products} of PRODUCT_GROUPS) {
+    if (filter !== "All" && type !== filter) continue;
+    const matches = products.filter(p => !searchTerm.trim() || (query &&
+      [p.name, type, p.function, p.use, p.doc_no, pack].some(value => searchKey(value).includes(query))));
+    if (!matches.length) continue;
+    const rows = matches.map(p => `
+      <article class="product-card">
+        <div class="product-art">
+          <img src="${encodeURI(p.image || DEFAULT_PRODUCT_IMAGE)}" alt="" loading="lazy">
+        </div>
+        <div class="product-content d-flex flex-column">
+          <h4>${p.name}</h4>
+          <span>${p.function}</span>
+        </div>
+        <p>${p.use}</p>
         <a class="text-link" aria-label="Ask about ${p.name}" target="_blank" rel="noopener" href="${whatsappUrl(productMessage(p.name))}">Ask about product <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-      </div>
-    </article>`).join("");
+      </article>`).join("");
+    sections.push(`
+      <div class="paint-group">
+        <h3 class="paint-heading">${type}<span>${pack === "not stated in brochure" ? "Pack not specified" : pack}</span></h3>
+        ${rows}
+      </div>`);
+  }
+  grid.innerHTML = sections.join("") || '<p class="empty">No products found. Try another search.</p>';
 }
 document.getElementById("product-grid").addEventListener("error", event => {
   const img = event.target;
@@ -154,10 +199,8 @@ document.getElementById("product-search").addEventListener("input", e => {
 
 const photos = document.querySelector(".hero-photos");
 const slides = [...photos.querySelectorAll("img")];
-const play = document.getElementById("photo-play");
 const next = document.getElementById("photo-next");
 let photoIndex = 0;
-let paused = reducedMotion.matches;
 let inView = true;
 let photoTimer;
 
@@ -172,24 +215,15 @@ function advancePhoto() {
 
 function schedulePhoto() {
   clearTimeout(photoTimer);
-  const stopped = paused || !inView || document.hidden;
+  const stopped = reducedMotion.matches || !inView || document.hidden;
   photos.classList.toggle("paused", stopped);
   if (!stopped) photoTimer = setTimeout(advancePhoto, 5600);
-  play.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
-  play.querySelector("path").setAttribute("d", paused ? "M7 4l12 8-12 8Z" : "M8 5v14M16 5v14");
 }
 
 document.querySelector(".photo-controls").hidden = false;
-play.addEventListener("click", () => {
-  paused = !paused;
-  schedulePhoto();
-});
 next.addEventListener("click", advancePhoto);
 document.addEventListener("visibilitychange", schedulePhoto);
-reducedMotion.addEventListener("change", () => {
-  if (reducedMotion.matches) paused = true;
-  schedulePhoto();
-});
+reducedMotion.addEventListener("change", schedulePhoto);
 schedulePhoto();
 if ("IntersectionObserver" in window) {
   new IntersectionObserver(([entry]) => {
@@ -227,6 +261,10 @@ document.getElementById("enquiry-form").addEventListener("submit", e => {
   const product = document.getElementById("customer-product").value.trim() || "General product enquiry";
   const message = document.getElementById("customer-message").value.trim();
   const text = `Hello, my name is ${name}.\nProduct: ${product}\nEnquiry: ${message}\nPlease contact me with further information.`;
+  if (e.submitter?.value === "email") {
+    window.location.href = emailUrl("Product enquiry - " + product, text);
+    return;
+  }
   window.open(whatsappUrl(text), "_blank", "noopener");
 });
 const toggle = document.getElementById("menu-toggle");
