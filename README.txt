@@ -1,34 +1,18 @@
-# Industrial Coatings Supplier Website
+# PT. Chugoku Paints Indonesia
 
-A responsive, single-page product catalogue website with WhatsApp enquiries. No framework or build tools are required.
+The industrial and marine coatings catalogue uses Bootstrap 5 and Node.js.
 
-## Preview locally
-1. Extract the ZIP file.
-2. Open `index.html` in a web browser.
+## Run locally
+Install Node.js with npm. From the repository root, run:
 
-## Easy customization
-Open `index.html` in a text editor (VS Code, Notepad++, etc.). Near the bottom, find:
+    npm ci
+    npm start
 
-```js
-const STORE_SETTINGS = {
-  STORE_NAME: "Industrial Coatings Supplier",
-  TAGLINE: "Industrial & Marine Coating Solutions",
-  WHATSAPP_NUMBER: "62811973067",
-  DISPLAY_WHATSAPP: "+62 811-973-067",
-  EMAIL: "",
-  LOCATION: ""
-};
-```
+Open http://127.0.0.1:3001. Set PORT to use another port.
 
-Change `STORE_NAME`, `TAGLINE`, `EMAIL`, or `LOCATION` as needed. Keep `WHATSAPP_NUMBER` as digits only, including the country code, with no `+`, spaces, or hyphens. The display version can include spaces and symbols.
+## Customize
+Edit STORE_SETTINGS and PRODUCTS in app.js. Use digits only for WHATSAPP_NUMBER.
+Place photos in images/ and set a product image to a path such as images/product.jpg.
+An empty image field uses DEFAULT_PRODUCT_IMAGE.
 
-Product names and descriptions are in the `PRODUCTS` array immediately below `STORE_SETTINGS`. Edit each product there to update the catalogue.
-
-## WhatsApp
-All contact and product enquiry links use the WhatsApp number supplied by the site owner. Product buttons automatically include the relevant product name in the message.
-
-## Notes
-- Product illustrations are CSS placeholders, not official product packaging images. Replace them with authorized product photos when available.
-- Product descriptions are summaries of the supplied technical data sheets. Some supplied documents are dated 2013–2014. Verify the latest technical documents, specifications, product availability and suitability before publishing or using them for a project.
-- The website supports manual ordering through WhatsApp; it does not accept online payments.
-- The temporary store name and copy should be updated to match the actual business before public launch.
+Edit index.html for sections and slideshow photos, and style.css for layout and motion.
