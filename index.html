@@ -144,7 +144,12 @@
             <form id="enquiry-form">
               <div class="form-row">
                 <div class="field"><label for="customer-name">Your name</label><input id="customer-name" required placeholder="Enter your name"></div>
-                <div class="field"><label for="customer-product">Product of interest</label><input id="customer-product" placeholder="e.g. Bannoh 1500"></div>
+                <div class="field">
+                  <label for="customer-product">Product of interest</label>
+                  <select id="customer-product">
+                    <option value="">General product enquiry</option>
+                  </select>
+                </div>
               </div>
               <div class="field"><label for="customer-message">Message</label><textarea id="customer-message" required placeholder="Tell us about your requirements..."></textarea></div>
               <div class="enquiry-actions">

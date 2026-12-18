@@ -121,7 +121,16 @@ function productMessage(productName) {
   return "Hello, I would like to enquire about " + productName + ". Please share the product information, availability and quotation.";
 }
 const searchBox = document.getElementById("product-search");
-for (const { type } of PRODUCT_GROUPS) {
+const productSelect = document.getElementById("customer-product");
+for (const { type, products } of PRODUCT_GROUPS) {
+  const group = document.createElement("optgroup");
+  group.label = type;
+  for (const { name } of products) {
+    group.append(new Option(name, name));
+  }
+  productSelect.append(group);
+
+
   const button = document.createElement("button");
   button.type = "button";
   button.className = "filter-btn";
