@@ -95,6 +95,39 @@
           <input class="search" id="product-search" type="search" placeholder="Search products" aria-label="Search products">
         </div>
         <div class="product-grid" aria-live="polite" id="product-grid"></div>
+        <template id="product-template">
+          <button type="button" class="product-card" aria-haspopup="dialog">
+            <span class="card-photo"><img alt="" loading="lazy"></span>
+            <span class="card-name"></span>
+            <span class="card-function"></span>
+            <span class="card-link">View details
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
+            </span>
+          </button>
+        </template>
+        <dialog class="product-detail" id="product-detail" aria-labelledby="product-name">
+          <form method="dialog">
+            <button class="close-detail" aria-label="Close product details" autofocus>
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>
+            </button>
+          </form>
+            <img alt="">
+            <div class="product-info">
+              <div class="product-type"></div>
+              <h3 id="product-name"></h3>
+              <div class="product-specs">
+                <span class="product-function"></span>
+                <span class="product-pack"></span>
+              </div>
+              <p></p>
+              <div class="enquiry-actions">
+                <a class="btn" target="_blank" rel="noopener">Enquire on WhatsApp
+                  <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                </a>
+                <a class="text-link">Enquire by email</a>
+              </div>
+            </div>
+        </dialog>
       </div>
     </section>
 

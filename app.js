@@ -144,41 +144,60 @@ function searchKey(value) {
   return value.toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
+const catalogue = PRODUCT_GROUPS.flatMap(({ type, pack, products }) =>
+  products.map(product => ({ ...product, type, pack }))
+);
+const grid = document.getElementById("product-grid");
+const panel = document.getElementById("product-detail");
+const cardTemplate = document.getElementById("product-template");
+
+function showProduct(product) {
+  panel.querySelector("img").src = product.image || DEFAULT_PRODUCT_IMAGE;
+  panel.querySelector("h3").textContent = product.name;
+  panel.querySelector(".product-type").textContent = product.type;
+  panel.querySelector(".product-function").textContent = product.function;
+  panel.querySelector(".product-pack").textContent =
+    product.pack === "not stated in brochure" ? "Pack not specified" : product.pack;
+  panel.querySelector("p").textContent = product.use;
+  const message = productMessage(product.name);
+  panel.querySelector(".btn").href = whatsappUrl(message);
+  panel.querySelector(".text-link").href = emailUrl("Product enquiry - " + product.name, message);
+  panel.showModal();
+}
+
 function renderProducts(filter = "All", searchTerm = "") {
   const query = searchKey(searchTerm);
-  const grid = document.getElementById("product-grid");
-  const sections = [];
-  for (const {type, pack, products} of PRODUCT_GROUPS) {
-    if (filter !== "All" && type !== filter) continue;
-    const matches = products.filter(p => !searchTerm.trim() || (query &&
-      [p.name, type, p.function, p.use, p.doc_no, pack].some(value => searchKey(value).includes(query))));
-    if (!matches.length) continue;
-    const rows = matches.map(p => `
-      <article class="product-card">
-        <div class="product-art">
-          <img src="${encodeURI(p.image || DEFAULT_PRODUCT_IMAGE)}" alt="" loading="lazy">
-        </div>
-        <div class="product-content d-flex flex-column">
-          <h4>${p.name}</h4>
-          <span>${p.function}</span>
-        </div>
-        <p>${p.use}</p>
-        <a class="text-link" aria-label="Ask about ${p.name}" target="_blank" rel="noopener" href="${whatsappUrl(productMessage(p.name))}">Ask about product <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-      </article>`).join("");
-    sections.push(`
-      <div class="paint-group">
-        <h3 class="paint-heading">${type}<span>${pack === "not stated in brochure" ? "Pack not specified" : pack}</span></h3>
-        ${rows}
-      </div>`);
+  const list = document.createDocumentFragment();
+  catalogue.forEach(product => {
+    if (filter !== "All" && product.type !== filter) return;
+    const fields = [product.name, product.type, product.function, product.use, product.doc_no, product.pack];
+    if (searchTerm.trim() && (!query || !fields.some(field => searchKey(field).includes(query)))) return;
+    const card = cardTemplate.content.firstElementChild.cloneNode(true);
+    card.querySelector("img").src = product.image || DEFAULT_PRODUCT_IMAGE;
+    card.querySelector(".card-name").textContent = product.name;
+    card.querySelector(".card-function").textContent = product.function;
+    card.addEventListener("click", () => showProduct(product));
+    list.append(card);
+  });
+  if (!list.childElementCount) {
+    grid.innerHTML = '<p class="empty">No products found. Try another search.</p>';
+    return;
   }
-  grid.innerHTML = sections.join("") || '<p class="empty">No products found. Try another search.</p>';
+  grid.replaceChildren(list);
 }
-document.getElementById("product-grid").addEventListener("error", event => {
+
+panel.addEventListener("click", event => {
+  if (event.target === panel) panel.close();
+});
+
+function useFallbackImage(event) {
   const img = event.target;
   if (img.tagName === "IMG" && img.getAttribute("src") !== DEFAULT_PRODUCT_IMAGE) {
     img.src = DEFAULT_PRODUCT_IMAGE;
   }
-}, true);
+}
+grid.addEventListener("error", useFallbackImage, true);
+panel.addEventListener("error", useFallbackImage, true);
 
 let activeFilter = "All";
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
