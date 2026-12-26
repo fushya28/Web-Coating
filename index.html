@@ -26,44 +26,40 @@
 
   <main>
     <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div>
-          <h1>Industrial &amp; <span>marine coatings</span></h1>
-          <div class="hero-line">Protecting assets. Supporting performance.</div>
-          <p>Explore protective coating solutions for steel structures, marine environments, industrial facilities and floor applications. Contact our team for product information and quotations.</p>
-          <div class="hero-actions d-flex flex-wrap">
-            <a class="btn btn-primary" href="#products">Explore Products <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
-            <a class="btn btn-dark" id="hero-wa" href="#">Talk to Our Team <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-          </div>
+      <div class="hero-stage">
+        <div class="hero-photos">
+          <img data-label="Storage tanks" class="current" fetchpriority="high" src="images/storage-tanks.jpg" alt="White storage tanks with painted bands at the base">
+          <img data-label="Steel bridges" aria-hidden="true" src="images/bridge.jpg" alt="Steel truss bridge">
+          <img data-label="Factory floors" aria-hidden="true" src="images/factory-floor.jpg" alt="Green and yellow floor coatings along an industrial walkway">
+          <img data-label="Warehouses" aria-hidden="true" src="images/warehouse-floor.jpg" alt="Glossy grey floor in an empty warehouse">
+          <img data-label="Hangars" aria-hidden="true" src="images/hangar.jpg" alt="Aircraft on a finished hangar floor">
         </div>
-        <div class="hero-panel">
-          <div class="hero-photos">
-            <img class="current" src="images/factory-floor.jpg" alt="Green and yellow floor coatings along an industrial walkway" fetchpriority="high">
-            <img src="images/storage-tanks.jpg" alt="White storage tanks with painted bands at the base" aria-hidden="true">
-            <img src="images/bridge.jpg" alt="Steel truss bridge" aria-hidden="true">
-            <img src="images/warehouse-floor.jpg" alt="Glossy grey floor in an empty warehouse" aria-hidden="true">
-            <img src="images/power-plant.jpg" alt="Industrial plant with tall stacks" aria-hidden="true">
-            <img src="images/hangar.jpg" alt="Aircraft on a finished hangar floor" aria-hidden="true">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1>
+              <span>Protective, marine,</span>
+              <span>container &amp; wood coatings</span>
+            </h1>
+            <div class="hero-line">Protecting assets. Supporting performance.</div>
+            <p>Explore protective coating solutions for steel structures, marine environments, industrial facilities and floor applications. Contact our team for product information and quotations.</p>
+            <div class="hero-actions d-flex flex-wrap">
+              <a class="btn btn-primary" href="#products">Explore Products <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+              <a class="btn btn-dark" id="hero-wa" href="#">Talk to Our Team <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+            </div>
           </div>
-          <div class="photo-bar">
-          <div class="photo-caption">
-            <div class="panel-kicker">Coating solutions</div>
-            <div class="panel-title">For demanding environments</div>
-          </div>
-          <div class="photo-controls" hidden>
-            <button type="button" aria-label="Next photo" id="photo-next">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
-            </button>
-          </div>
-          </div>
+          <div class="photo-controls" role="group" aria-label="Choose application photo"></div>
         </div>
       </div>
       <div class="services">
+        <div class="container photo-caption">
+          <span class="panel-kicker">Coating solutions</span>
+          <span class="panel-title">For demanding environments</span>
+        </div>
         <div class="container service-grid">
           <div class="service-line d-flex align-items-center"><span>Anti-corrosion protection for steel structures</span></div>
           <div class="service-line d-flex align-items-center"><span>Marine and offshore coating systems</span></div>
           <div class="service-line d-flex align-items-center"><span>Epoxy floor coating applications</span></div>
-          <div class="service-line d-flex align-items-center"><span>Primers, intermediate coats and finishes</span></div>
+          <div class="service-line d-flex align-items-center"><span>Wood and Container coating</span></div>
         </div>
       </div>
     </section>
@@ -113,6 +109,7 @@
           </form>
             <img alt="">
             <div class="product-info">
+              <small class="image-note" hidden>Illustrative photo. Product label may differ.</small>
               <div class="product-type"></div>
               <h3 id="product-name"></h3>
               <div class="product-specs">

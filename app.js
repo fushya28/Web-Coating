@@ -23,14 +23,14 @@ const PRODUCT_GROUPS = [
         "function": "primer",
         "use": "Rust-preventive primer for steel structures and plant machinery",
         "doc_no": "CPI-2100",
-        "image": ""
+        "image": "images/cmp-blue-cans.jpg", "illustrative": true
       },
       {
         "name": "Evamarine-i",
         "function": "finish coat",
         "use": "Finishing coat on exterior wood and steel structures",
         "doc_no": "CPI-2460B",
-        "image": ""
+        "image": "images/evamarine-i.jpg"
       }
     ]
   },
@@ -43,21 +43,21 @@ const PRODUCT_GROUPS = [
         "function": "primer (universal)",
         "use": "Anti-corrosive paint for ship hulls, exposed decks, superstructures, ballast water tanks",
         "doc_no": "CPI-5084",
-        "image": ""
+        "image": "images/cmp-stock.jpg", "illustrative": true
       },
       {
         "name": "Permax No. 3300",
         "function": "heavy-duty protective coat",
         "use": "Steel structures in splash zone, submerged area and buried area",
         "doc_no": "CPI-EXFC1-0043 (Oct 2025)",
-        "image": ""
+        "image": "images/cmp-blue-drum.jpg", "illustrative": true
       },
       {
         "name": "Hi-Floor 100",
         "function": "floor coating system",
         "use": "Floors in factories, precision factories, chemical factories, warehouses, laboratories, hospitals, offices, cafeterias, parking and steps",
         "doc_no": "HI-FLOOR 100 brochure (JIS K 5970)",
-        "image": "images/hi-floor.jpg"
+        "image": "images/hi-floor-100.jpg"
       }
     ]
   },
@@ -70,7 +70,20 @@ const PRODUCT_GROUPS = [
         "function": "primer",
         "use": "Primer for plants, bridges, pipes, offshore and steel structures",
         "doc_no": "CPI-6252",
-        "image": ""
+        "image": "images/cmp-storage.jpg", "illustrative": true
+      }
+    ]
+  },
+  {
+    "type": "Polyurethane paint",
+    "pack": "two-pack",
+    "products": [
+      {
+        "name": "UNY MARINE HS",
+        "function": "high-build polyurethane finish",
+        "use": "Finish coat for epoxy/polyurethane systems on plants, bridges, storage tank exteriors, steel structures and floors.",
+        "doc_no": "CPI-5514 (Sep 2013)",
+        "image": "images/cmp-silver-lids.jpg"
       }
     ]
   },
@@ -79,18 +92,11 @@ const PRODUCT_GROUPS = [
     "pack": "not stated in brochure",
     "products": [
       {
-        "name": "Permastar WE 200",
-        "function": "undercoat and finish",
-        "use": "Wet surfaces in the splash / tidal zone",
-        "doc_no": "",
-        "image": ""
-      },
-      {
         "name": "Permastar WE 300",
         "function": "undercoat and finish",
         "use": "Fully underwater application by divers",
         "doc_no": "",
-        "image": ""
+        "image": "images/permastar-we-300.jpg"
       }
     ]
   }
@@ -153,6 +159,7 @@ const cardTemplate = document.getElementById("product-template");
 
 function showProduct(product) {
   panel.querySelector("img").src = product.image || DEFAULT_PRODUCT_IMAGE;
+  panel.querySelector(".image-note").hidden = !product.illustrative;
   panel.querySelector("h3").textContent = product.name;
   panel.querySelector(".product-type").textContent = product.type;
   panel.querySelector(".product-function").textContent = product.function;
@@ -225,39 +232,67 @@ document.getElementById("product-search").addEventListener("input", e => {
   renderProducts(activeFilter, e.target.value);
 });
 
-const photos = document.querySelector(".hero-photos");
-const slides = [...photos.querySelectorAll("img")];
-const next = document.getElementById("photo-next");
+const stage = document.querySelector(".hero-stage");
+const slides = [...stage.querySelectorAll(".hero-photos img")];
+const controls = stage.querySelector(".photo-controls");
 let photoIndex = 0;
 let inView = true;
-let photoTimer;
+let swipeStart;
 
-function advancePhoto() {
-  slides[photoIndex].classList.remove("current");
-  slides[photoIndex].setAttribute("aria-hidden", "true");
-  photoIndex = (photoIndex + 1) % slides.length;
-  slides[photoIndex].classList.add("current");
-  slides[photoIndex].removeAttribute("aria-hidden");
-  schedulePhoto();
+const choices = slides.map((slide, index) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = slide.dataset.label;
+  button.addEventListener("click", () => selectPhoto(index));
+  controls.append(button);
+  return button;
+});
+
+function selectPhoto(index) {
+  photoIndex = (index + slides.length) % slides.length;
+  slides.forEach((slide, i) => {
+    const selected = i === photoIndex;
+    slide.classList.toggle("current", selected);
+    slide.setAttribute("aria-hidden", String(!selected));
+    choices[i].setAttribute("aria-pressed", String(selected));
+  });
 }
 
-function schedulePhoto() {
-  clearTimeout(photoTimer);
-  const stopped = reducedMotion.matches || !inView || document.hidden;
-  photos.classList.toggle("paused", stopped);
-  if (!stopped) photoTimer = setTimeout(advancePhoto, 5600);
+// The progress line is the slideshow clock. Reduced motion leaves it static.
+controls.addEventListener("animationend", event => {
+  if (event.animationName === "slide-progress" && event.target === choices[photoIndex]) {
+    selectPhoto(photoIndex + 1);
+  }
+});
+function syncPlayback() {
+  stage.classList.toggle("paused", !inView || document.hidden || Boolean(swipeStart));
 }
-
-document.querySelector(".photo-controls").hidden = false;
-next.addEventListener("click", advancePhoto);
-document.addEventListener("visibilitychange", schedulePhoto);
-reducedMotion.addEventListener("change", schedulePhoto);
-schedulePhoto();
+stage.addEventListener("touchstart", event => {
+  swipeStart = event.touches.length === 1 ? event.touches[0] : null;
+  syncPlayback();
+}, { passive: true });
+function finishSwipe(event) {
+  if (swipeStart && event.type === "touchend") {
+    const end = event.changedTouches[0];
+    const dx = end.clientX - swipeStart.clientX;
+    const dy = end.clientY - swipeStart.clientY;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      selectPhoto(photoIndex + (dx < 0 ? 1 : -1));
+    }
+  }
+  swipeStart = null;
+  syncPlayback();
+}
+stage.addEventListener("touchend", finishSwipe);
+stage.addEventListener("touchcancel", finishSwipe);
+document.addEventListener("visibilitychange", syncPlayback);
+selectPhoto(0);
+syncPlayback();
 if ("IntersectionObserver" in window) {
   new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting;
-    schedulePhoto();
-  }).observe(photos);
+    syncPlayback();
+  }).observe(stage);
 }
 
 if ("IntersectionObserver" in window && !reducedMotion.matches) {
