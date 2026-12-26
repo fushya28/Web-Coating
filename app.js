@@ -3,7 +3,7 @@
 // ============================================================
 const STORE_SETTINGS = {
   STORE_NAME: "PT. Chugoku Paints Indonesia",
-  TAGLINE: "Industrial & Marine Coating Solutions",
+  TAGLINE: "Marine & Industrial Coatings",
   WHATSAPP_NUMBER: "62811973067", // Format: country code + number, digits only
   DISPLAY_WHATSAPP: "+62 811-973-067",
   EMAIL: "prapti@chugoku.co.id",

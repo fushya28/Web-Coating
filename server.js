@@ -4,6 +4,8 @@ const path = require("node:path");
 
 const files = {
   "index.html": "text/html",
+  "robots.txt": "text/plain; charset=utf-8",
+  "sitemap.xml": "application/xml; charset=utf-8",
   "style.css": "text/css",
   "app.js": "text/javascript",
   "vendor/bootstrap-utilities.min.css": "text/css"
