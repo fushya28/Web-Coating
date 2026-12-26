@@ -46,31 +46,11 @@ const PRODUCT_GROUPS = [
         "image": "images/cmp-stock.jpg", "illustrative": true
       },
       {
-        "name": "Permax No. 3300",
-        "function": "heavy-duty protective coat",
-        "use": "Steel structures in splash zone, submerged area and buried area",
-        "doc_no": "CPI-EXFC1-0043 (Oct 2025)",
-        "image": "images/cmp-blue-drum.jpg", "illustrative": true
-      },
-      {
         "name": "Hi-Floor 100",
         "function": "floor coating system",
         "use": "Floors in factories, precision factories, chemical factories, warehouses, laboratories, hospitals, offices, cafeterias, parking and steps",
         "doc_no": "HI-FLOOR 100 brochure (JIS K 5970)",
         "image": "images/hi-floor-100.jpg"
-      }
-    ]
-  },
-  {
-    "type": "Inorganic zinc silicate paint",
-    "pack": "two-pack",
-    "products": [
-      {
-        "name": "Galbon S-HB PZ",
-        "function": "primer",
-        "use": "Primer for plants, bridges, pipes, offshore and steel structures",
-        "doc_no": "CPI-6252",
-        "image": "images/cmp-storage.jpg", "illustrative": true
       }
     ]
   },
